@@ -3,8 +3,9 @@ description: Background knowledge (not a command) on framework-neutral Swift for
 license: MIT
 metadata:
     github-path: skills/swift-idioms
-    github-ref: refs/tags/v1.9.0
+    github-ref: refs/tags/v1.17.0
     github-repo: https://github.com/yamat47/github-toolkit
+    github-repo-id: "1367099489"
     github-tree-sha: a9b51911938fb018ef71072481aa10b6c7b48c35
 name: swift-idioms
 ---

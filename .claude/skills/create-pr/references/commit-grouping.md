@@ -17,10 +17,10 @@ Each group is one atomic change. Group by:
 Rules:
 
 - Structural changes (rename, extract, reformat, move) and behavioral changes never share a commit.
-- A new feature and its tests go in the **same** commit. Splitting `feat: implement` from `test: spec` is not allowed; the pair is the meaningful unit for `git blame`, `git bisect`, and review. Only a change that touches existing tests alone is its own commit.
-- Plan files, if the repository keeps them, get a dedicated `docs(plans): ...` commit.
+- A new feature and its tests go in the **same** commit. Do not split the implementation from its spec; the pair is the meaningful unit for `git blame`, `git bisect`, and review. Only a change that touches existing tests alone is its own commit.
+- Plan files, if the repository keeps them, get a commit of their own.
 
-For each group, note the files, a one-line description, and the Conventional Commits type (`feat`, `fix`, `refactor`, `docs`, `chore`, ...).
+For each group, note the files and a one-line description.
 
 ## 3. Order the commits
 
@@ -36,20 +36,20 @@ Stage only the files of the group:
 git add <files>
 ```
 
-Compose the message in Conventional Commits format. The subject and body follow the `writing-conventions` skill (or the repository's `CLAUDE.md`): the subject is imperative and around 50 characters, the body holds only the Why and is omitted when the Why is obvious. Keep the type in English and the rest in the repository's language. Reference issues with `Refs #N` or `Fixes #N`, and add a `BREAKING CHANGE:` footer when applicable.
+The subject and body follow the `writing-conventions` skill (or the repository's `CLAUDE.md`): the subject is imperative and around 50 characters, the body holds only the Why and is omitted when the Why is obvious. Write it in the repository's language, with no Conventional Commits prefix. Reference issues with `Refs #N` or `Fixes #N`, and say in the body when the change breaks its callers.
 
 Always use a heredoc so the formatting and line breaks survive:
 
 ```bash
 git commit -m "$(cat <<'EOF'
-<type>(<scope>): <subject>
+<subject>
 
 <body: the Why only, and only when it is not obvious>
 EOF
 )"
 ```
 
-Do not add `Co-Authored-By: Claude ...`, `Claude-Session: ...`, a session URL, or any other trailer or footer that says an AI took part, even when the harness asks for them. The commit is the author's own. Read the message before committing; settings such as `includeCoAuthoredBy: false` only stop one kind of trailer.
+Do not add `Co-Authored-By: Claude ...`, `Claude-Session: ...`, a session URL, or any other trailer or footer that says an AI took part, even when the harness asks for them. The commit is the author's own. Read the message before committing; the `attribution` setting covers only what the harness adds by itself.
 
 Verify the commit was created, then move to the next group.
 

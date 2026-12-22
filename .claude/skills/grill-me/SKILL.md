@@ -1,11 +1,12 @@
 ---
-description: Interview the user about a plan or design one question at a time, resolving decisions in dependency order, until both sides share the same picture. Use before implementation whenever the user asks to design something, plan a feature, weigh an architecture, or asks "how should we do this"; also when a plan exists but its decisions have not been agreed one by one.
+description: Interview the user about a plan or design one question at a time, resolving decisions in dependency order, until both sides share the same picture. Use when the user asks to be interviewed or grilled about a plan, wants to think a design or an architecture through before implementation, or has a plan whose decisions have not been agreed one by one. Not for a question that one answer or one recommendation settles.
 license: MIT
 metadata:
     github-path: skills/grill-me
-    github-ref: refs/tags/v1.8.0
+    github-ref: refs/tags/v1.17.0
     github-repo: https://github.com/yamat47/github-toolkit
-    github-tree-sha: 9a0f67b018d9d7215cda8accb03232ed5bb4a0fd
+    github-repo-id: "1367099489"
+    github-tree-sha: 46518d8decab9c1be7bfd0be122d00d8ca5baa51
 name: grill-me
 ---
 # Grill Me

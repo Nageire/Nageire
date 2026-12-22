@@ -3,8 +3,9 @@ description: Value bar for tests in any repository, in three modes. The authorin
 license: MIT
 metadata:
     github-path: skills/test-audit
-    github-ref: refs/tags/v1.9.0
+    github-ref: refs/tags/v1.17.0
     github-repo: https://github.com/yamat47/github-toolkit
+    github-repo-id: "1367099489"
     github-tree-sha: 60ffdab60edf0a8841e25702796594f58c1db4bf
 name: test-audit
 ---

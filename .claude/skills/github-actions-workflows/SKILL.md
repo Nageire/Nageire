@@ -3,9 +3,10 @@ description: Background knowledge (not a command) on writing and reviewing GitHu
 license: MIT
 metadata:
     github-path: skills/github-actions-workflows
-    github-ref: refs/tags/v1.9.0
+    github-ref: refs/tags/v1.17.0
     github-repo: https://github.com/yamat47/github-toolkit
-    github-tree-sha: 25d387fc07cc62aec410d1c145b3e6656d285e24
+    github-repo-id: "1367099489"
+    github-tree-sha: 317753eea2ce5771c3f1572d565cfd3889286359
 name: github-actions-workflows
 ---
 # GitHub Actions workflows
@@ -141,7 +142,7 @@ runs:
 
 Inside a composite action, `./path` resolves against the caller's workspace, not the action's repository. `uses:` accepts no expressions, so there is no form relative to the action itself: reference a sibling action by its full `owner/repo/actions/<name>@<sha>`, and reach scripts shipped with the action from `run` steps through `github.action_path`. A recipe that chains upstream actions otherwise pins them directly, since an exact-tag self-reference cannot exist before the tag does.
 
-Keep shared workflows and actions in one dedicated repository with its own CI, tagged together with exact semver tags and shared through the repository's Access setting. Consumers pin an exact tag or SHA; never `@main` in production. A thin wrapper around an upstream action pins the upstream SHA in one place, so Dependabot bumps one file and every consumer receives the update at the next release. That repository's own CI runs every local action through a relative reference (`./actions/<name>`); actionlint then checks the inputs each job passes against the action's declared inputs and the outputs the job reads against its declared outputs.
+Keep shared workflows and actions in one dedicated repository with its own CI, tagged together with exact semver tags and shared through the repository's Access setting. A thin wrapper around an upstream action pins the upstream SHA in one place, so Dependabot bumps one file and the bump is reviewed once. Consumers of that repository reference `@main`: a consumer that pinned its tag would receive every reviewed bump again as a Dependabot pull request of its own, one per consumer. For this to hold, `main` is protected by a ruleset, and a change to an action or workflow keeps existing callers working, with a breaking change shipped under a new name. A third-party action repository is pinned to a SHA as above; `@main` is for a repository whose review the consumer trusts, never for someone else's. That repository's own CI runs every local action through a relative reference (`./actions/<name>`); actionlint then checks the inputs each job passes against the action's declared inputs and the outputs the job reads against its declared outputs.
 
 Preference: keep the scripts and prompts a workflow depends on in a directory named after the workflow, such as `.github/workflows/<workflow>/scripts/`, rather than in a shared `.github/scripts/`. Each workflow then reads as one unit and does not grow accidental dependencies on another workflow's helpers. Move any `run:` body longer than a few lines into such a script file, where shellcheck and a local shell can run it.
 
@@ -231,7 +232,7 @@ updates:
       default-days: 7
 ```
 
-Wait seven to fourteen days before adopting a new version of an action, so a poisoned release is caught by others first. Disagreement: the Dependabot changelog says `cooldown` covers every supported ecosystem except one and issue reports show it applied to Actions using tag commit dates, while the options reference does not list `github-actions` under cooldown, and some teams enforce the delay with a different updater or a pin tool's minimum-age flag instead.
+Wait seven to fourteen days before adopting a new version of an action, so a poisoned release is caught by others first. The options reference lists `default-days` for GitHub Actions (read 2026-12-12); the `semver-*-days` keys are the ones it does not support there. Dependabot applies the cooldown to version updates only, so a security update does not wait. Some teams enforce the delay with a different updater or a pin tool's minimum-age flag instead.
 
 When reviewing a bump of an action, enumerate the inputs the workflow passes and the outputs it reads, confirm each is unchanged in the new version's release notes, and state the rollback (reverting one line). When a deprecation is fixed in one repository, check the sibling repositories that share the pattern.
 
@@ -272,7 +273,7 @@ Attest release artifacts with the build-provenance action (`id-token: write`, `a
 - [ ] Does any `run:` or inline script interpolate `github.event.*`, `github.head_ref`, or an input directly instead of through `env:`?
 - [ ] Is the trigger `pull_request_target` or `workflow_run`, and if so is checked-out code only read, never executed, with `allow-unsafe-pr-checkout` absent?
 - [ ] Is `permissions:` declared at workflow level as `{}` or `contents: read`, with a comment on each per-job grant?
-- [ ] Is every `uses:` a full 40-character SHA with a trailing `# vX.Y.Z`, including inside `actions/*/action.yml`, and is the action maintained and not a typosquat?
+- [ ] Is every `uses:` a full 40-character SHA with a trailing `# vX.Y.Z` (or `@main` into the team's own shared repository), including inside `actions/*/action.yml`, and is the action maintained and not a typosquat?
 - [ ] Are secrets passed by name, environment-scoped for deploys, never structured, and could OIDC replace a stored credential?
 - [ ] Does checkout set `persist-credentials: false`, and do uploads exclude `.git`, dotfiles, and whole workspaces?
 - [ ] Is `actions/cache` used in a release job or with a broad `restore-keys` prefix, and are cross-run artifacts fetched by `run-id` and treated as untrusted?
