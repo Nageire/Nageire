@@ -3,8 +3,9 @@ description: Background knowledge (not a command) on Swift concurrency for Swift
 license: MIT
 metadata:
     github-path: skills/swift-concurrency
-    github-ref: refs/tags/v1.9.0
+    github-ref: refs/tags/v1.17.0
     github-repo: https://github.com/yamat47/github-toolkit
+    github-repo-id: "1367099489"
     github-tree-sha: a1fa613752d39713fcb68b8b0eac16b570c77bf9
 name: swift-concurrency
 ---
